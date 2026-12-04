@@ -9,7 +9,9 @@ const alienRobot = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Elysium — Booking",
+  // The live address, so link previews (iMessage and others) always point at the real site.
+  metadataBase: new URL("https://elysium-ny.net"),
+  title: "Elysium",
   description: "Reserve your time at Elysium. Sound Recording Field & Creative Abyss.",
 };
 

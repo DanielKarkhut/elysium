@@ -184,7 +184,6 @@ export function BookingFlow() {
     {/* Online booking is not live yet, so Booking shows this instead of starting the booking steps. */}
     {!introPlaying && dialog === "construction" && <BookingDialog title="Under construction" closeOnPress className="booking-dialog-notice" onClose={() => setDialog(null)}>
       <ContactLines />
-      <p className="notice-hint">Press anywhere to go back</p>
     </BookingDialog>}
     {dialog === "terms" && <BookingDialog title="Booking terms" onClose={() => setDialog(null)}>
       <p>A 50% deposit is due when booking. The remaining balance is due at the session. The deposit is forfeited if the booking is cancelled.</p>

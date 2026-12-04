@@ -17,7 +17,7 @@ export function BookingDialog({ title, hideTitle = false, closeOnPress = false, 
   }, []);
   return <dialog ref={dialog} className={`booking-dialog ${className}`} aria-labelledby="dialog-title" onCancel={onClose} onClick={(event) => { if (closeOnPress ? !(event.target as Element).closest("a, button") : event.target === event.currentTarget) onClose(); }}>
     <div className="p-6 sm:p-8">
-      <h2 ref={heading} id="dialog-title" tabIndex={-1} className={hideTitle ? "sr-only" : "mb-6 text-[24px] leading-tight outline-none"}>{title}</h2>
+      <h2 ref={heading} id="dialog-title" tabIndex={-1} className={`dialog-title ${hideTitle ? "sr-only" : "mb-6 text-[24px] leading-tight"}`}>{title}</h2>
       <div className="space-y-4 text-[12px] leading-loose text-secondary">{children}</div>
     </div>
   </dialog>;

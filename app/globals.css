@@ -185,7 +185,9 @@ a.contact-line { cursor: pointer; }
 @media (hover: hover) { .contact-line:hover { opacity: 0.55; } }
 .contact-line-value { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; font-size: 15px; line-height: 1.4; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 4px; }
 .contact-line-hint { font-size: 8px; letter-spacing: 0.24em; line-height: 1; text-transform: uppercase; color: var(--secondary); }
-.notice-hint { padding-top: 8px; color: var(--foreground); font-size: 9px; letter-spacing: 0.28em; }
+/* The title takes focus when a popup opens (so it opens at the top); it is not a control, so no focus ring.
+   The global :focus-visible rule outranks Tailwind's outline-none, hence a rule here. */
+.dialog-title:focus, .dialog-title:focus-visible { outline: none; }
 .booking-dialog::backdrop { background: rgb(17 17 17 / 35%); backdrop-filter: blur(4px); }
 /* Info popup */
 .info-heading { margin: 10px 0 8px; color: var(--foreground); font-size: 11px; font-weight: 400; letter-spacing: 0.5em; line-height: 1.6; }
