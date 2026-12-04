@@ -169,7 +169,7 @@ export function BookingFlow() {
       </section>}
     </BookingLayout>
 
-    {!introPlaying && dialog === "info" && <BookingDialog title="Elysium" onClose={() => setDialog(null)}>
+    {!introPlaying && dialog === "info" && <BookingDialog title="Info" onClose={() => setDialog(null)}>
       <StudioInfo />
     </BookingDialog>}
     {!introPlaying && dialog === "clients" && <BookingDialog title="Clients" onClose={() => setDialog(null)}>

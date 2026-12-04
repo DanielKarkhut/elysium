@@ -27,7 +27,7 @@ button, a, input, select, summary { outline-offset: 5px; }
 button { transition: background-color 160ms ease, color 160ms ease, opacity 160ms ease; }
 ::selection { background: var(--foreground); color: var(--background); }
 
-.booking-shell { --booking-width: 390px; --booking-gutter: 24px; --footer-padding: 3px; --footer-height: calc((min(100vw, var(--booking-width)) - 2 * var(--booking-gutter)) * var(--footer-image-ratio) + 2 * var(--footer-padding)); min-height: 100svh; padding-top: max(18px, env(safe-area-inset-top)); padding-bottom: calc(var(--footer-height) + env(safe-area-inset-bottom)); }
+.booking-shell { --booking-width: 390px; --booking-gutter: 24px; --footer-padding: 3px; --shell-top: max(18px, env(safe-area-inset-top)); min-height: 100svh; padding-top: var(--shell-top); }
 .booking-header { min-height: 142px; padding-top: 8px; }
 .back-button { color: var(--secondary); margin-top: 6px; }
 .back-button:hover { background: var(--border); color: var(--foreground); }
@@ -47,12 +47,16 @@ button { transition: background-color 160ms ease, color 160ms ease, opacity 160m
 @keyframes intro-out { from { opacity: 1; } to { opacity: 0; } }
 
 /* Home */
+/* The homepage fills the first screen; the footer waits below it. */
+.booking-main.step-0 { min-height: calc(100svh - var(--shell-top)); }
 .home-screen { gap: 14px; padding-top: 2px; }
 .home-screen.is-waiting { opacity: 0; }
 .home-screen.is-in { animation: intro-in 450ms ease-out both; }
 .home-header { gap: 4px; margin: 0 -2px 0 -8px; }
 .home-mark { width: 62px; height: 62px; flex: none; }
-.home-word { flex: 1; margin: 0; text-align: right; font-size: clamp(25px, 8.6vw, 34px); font-weight: 400; line-height: 1; letter-spacing: 0.24em; margin-right: -0.24em; }
+/* Tracking 700 in Photoshop terms (thousandths of an em). The word is ~6.5em of glyphs plus six
+   0.7em gaps, so the size is set to make that 10.8em fill the header beside the mark. */
+.home-word { flex: 1; margin: 0; text-align: right; font-size: min(27px, calc((100vw - 104px) / 10.8)); font-weight: 400; line-height: 1; letter-spacing: 0.7em; margin-right: -0.7em; white-space: nowrap; }
 /* On short phones the photos shrink so the whole home screen fits without scrolling. */
 .home-gallery { display: flex; flex-direction: column; gap: 8px; align-self: center; width: min(100%, calc((100svh - 390px) / 1.23)); min-width: 220px; }
 .home-gallery-row { display: grid; grid-template-columns: 36fr 64fr; gap: 8px; }
@@ -100,7 +104,10 @@ button { transition: background-color 160ms ease, color 160ms ease, opacity 160m
 .chrome-rail-l { top: 0; bottom: 0; left: 0; width: var(--edge); background: linear-gradient(to right, var(--rail-x)); clip-path: polygon(0 0, 100% var(--edge), 100% calc(100% - var(--edge)), 0 100%); }
 .chrome-rail-r { top: 0; bottom: 0; right: 0; width: var(--edge); background: linear-gradient(to left, var(--rail-x)); clip-path: polygon(0 var(--edge), 100% 0, 100% 100%, 0 calc(100% - var(--edge))); }
 .chrome-photo { position: relative; z-index: 1; overflow: hidden; background: #111; box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.75), 0 0 2px 0.5px rgb(0 0 0 / 0.35); }
-.booking-footer { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; align-items: flex-end; width: 100%; max-width: var(--booking-width); padding: var(--footer-padding) var(--booking-gutter) calc(var(--footer-padding) + env(safe-area-inset-bottom)); background: var(--background); }
+.booking-footer { display: flex; align-items: flex-end; padding: var(--footer-padding) 0 calc(var(--footer-padding) + env(safe-area-inset-bottom)); }
+/* White fade over the bottom of the screen while there is more page below; it clears at the footer. */
+.scroll-fade { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; height: calc(44px + env(safe-area-inset-bottom)); background: linear-gradient(to bottom, transparent, var(--background) 85%); pointer-events: none; transition: opacity 250ms ease; }
+.scroll-fade.is-hidden { opacity: 0; }
 
 .primary-button { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 42px; padding: 5px 10px; border: 1px solid var(--foreground); border-radius: 23px; font-size: 25px; line-height: 1.1; text-align: center; }
 .primary-button:hover { color: var(--background); background: var(--foreground); }
@@ -179,7 +186,7 @@ select.booking-input { text-align-last: left; padding-right: 12px; }
 .client-columns li:nth-child(even) { text-align: right; }
 
 @media (min-width: 640px) {
-  .booking-shell { --booking-width: 430px; --booking-gutter: 40px; min-height: max(820px, 100svh); padding-top: max(28px, calc((100svh - 810px) / 2)); }
+  .booking-shell { --booking-width: 430px; --booking-gutter: 40px; min-height: max(820px, 100svh); --shell-top: max(28px, calc((100svh - 810px) / 2)); }
   .customer-next { margin-top: 48px; }
 }
 
