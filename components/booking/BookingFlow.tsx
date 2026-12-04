@@ -2,6 +2,7 @@
 
 import { useCallback, useState, type FormEvent } from "react";
 import { CLIENTS } from "@/components/home/clients";
+import { ContactOptions } from "@/components/home/ContactOptions";
 import { HomeScreen } from "@/components/home/HomeScreen";
 import { StudioInfo } from "@/components/home/StudioInfo";
 import { IntroSequence } from "@/components/home/IntroSequence";
@@ -35,7 +36,7 @@ export function BookingFlow() {
   const accepted = hasAcceptedTerms(draft);
   const errors = draft.validationAttempted ? customerErrors(customer) : {};
   const setStep = (next: number) => update({ step: next });
-  const setDialog = (next: "info" | "clients" | "terms" | null) => update({ dialog: next });
+  const setDialog = (next: "info" | "clients" | "contact" | "terms" | null) => update({ dialog: next });
 
   const availability = date ? getAvailability(date) : [];
   const validTimes = !!range && isValidTimeRange(range, start, end);
@@ -86,7 +87,7 @@ export function BookingFlow() {
       {notice}{notice && storageUnavailable ? " " : ""}{storageUnavailable ? "Your browser cannot save this booking. Refreshing may lose your progress." : ""}
     </p>}
     <BookingLayout step={step} onBack={goBack}>
-      {step === 0 && <HomeScreen entering={introPlaying ? "waiting" : "in"} onInfo={() => setDialog("info")} onBooking={() => setStep(1)} onClients={() => setDialog("clients")} />}
+      {step === 0 && <HomeScreen entering={introPlaying ? "waiting" : "in"} onInfo={() => setDialog("info")} onBooking={() => setStep(1)} onClients={() => setDialog("clients")} onContact={() => setDialog("contact")} />}
 
       {step === 1 && <form className="customer-form flex flex-1 flex-col" onSubmit={submitCustomer} noValidate>
         <h1 className="sr-only">Customer information</h1>
@@ -176,6 +177,9 @@ export function BookingFlow() {
       <ul className="client-columns">
         {CLIENTS.map((name) => <li key={name}>{name}</li>)}
       </ul>
+    </BookingDialog>}
+    {!introPlaying && dialog === "contact" && <BookingDialog title="Contact" onClose={() => setDialog(null)}>
+      <ContactOptions />
     </BookingDialog>}
     {dialog === "terms" && <BookingDialog title="Booking terms" onClose={() => setDialog(null)}>
       <p>A 50% deposit is due when booking. The remaining balance is due at the session. The deposit is forfeited if the booking is cancelled.</p>

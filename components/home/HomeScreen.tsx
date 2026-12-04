@@ -3,7 +3,6 @@ import { useRef, type CSSProperties } from "react";
 import controlRoom from "@/public/elysium_v1/images/studio/control-room.jpg";
 import liveRoom from "@/public/elysium_v1/images/studio/live-room.jpg";
 import vocalBooth from "@/public/elysium_v1/images/studio/vocal-booth.jpg";
-import { EMAIL } from "./contact";
 import { useChromeLight } from "./useChromeLight";
 
 function ChromeFrame({ src, alt, sizes, phase, className = "" }: { src: StaticImageData; alt: string; sizes: string; phase: number; className?: string }) {
@@ -20,7 +19,7 @@ function ChromeFrame({ src, alt, sizes, phase, className = "" }: { src: StaticIm
   );
 }
 
-export function HomeScreen({ entering, onInfo, onBooking, onClients }: { entering: "waiting" | "in"; onInfo: () => void; onBooking: () => void; onClients: () => void }) {
+export function HomeScreen({ entering, onInfo, onBooking, onClients, onContact }: { entering: "waiting" | "in"; onInfo: () => void; onBooking: () => void; onClients: () => void; onContact: () => void }) {
   const root = useRef<HTMLDivElement>(null);
   useChromeLight(root);
 
@@ -39,7 +38,7 @@ export function HomeScreen({ entering, onInfo, onBooking, onClients }: { enterin
         </div>
       </div>
 
-      <a className="home-bookings" href={`mailto:${EMAIL}?subject=${encodeURIComponent("Booking enquiry")}`}>Hourly, Daily and Monthly Bookings Available.</a>
+      <button type="button" className="home-bookings" onClick={onContact}>Hourly, Daily and Monthly Bookings Available.</button>
 
       <nav className="home-nav flex flex-col items-end" aria-label="Elysium">
         <button className="home-nav-info" onClick={onInfo}>Info</button>

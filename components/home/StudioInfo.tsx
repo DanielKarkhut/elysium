@@ -1,5 +1,5 @@
 // Content of the Info popup, taken from the Elysium studio sheet (Elysium_Studio.pdf).
-import { ADDRESS, EMAIL, PHONE } from "./contact";
+import { ADDRESS, EMAIL, INSTAGRAM, PHONE } from "./contact";
 
 const SPACE = ["Treated control room", "Loft production workspace", "Isolated vocal booth"];
 const AMENITIES = ["Full kitchen and dining table", "Private bathroom", "TV and gaming", "Smoking friendly", "Free Red Bull"];
@@ -44,7 +44,8 @@ export function StudioInfo() {
       <p className="info-contact">
         {ADDRESS[0]}<br />{ADDRESS[1]}<br />
         <a href={PHONE.href}>{PHONE.label}</a><br />
-        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a><br />
+        <a href={INSTAGRAM.href} target="_blank" rel="noopener noreferrer">{INSTAGRAM.handle}</a>
       </p>
     </section>
   </>;
