@@ -1,4 +1,4 @@
-// Content of the bookings popup: big icons, each with a word set in vertical letters beside it.
+// Content of the bookings popup: big icons, each with a word set in vertical letters to its left.
 // Instagram opens the profile; email and phone copy to the clipboard.
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { EMAIL, INSTAGRAM, PHONE } from "./contact";

@@ -14,7 +14,7 @@ export type BookingDraft = {
   start: number | null;
   end: number | null;
   acceptance: { version: string; details: string } | null;
-  dialog: "info" | "clients" | "contact" | "terms" | null;
+  dialog: "info" | "clients" | "contact" | "construction" | "terms" | null;
   reference: string;
   validationAttempted: boolean;
 };
@@ -87,7 +87,7 @@ export function restoreBookingDraft(raw: string | null, now = Date.now()): { dra
     draft.customer.room = ROOMS.find((room) => room.id === savedCustomer.room)?.id ?? "";
     draft.step = typeof value.step === "number" && Number.isInteger(value.step) && value.step >= 0 && value.step <= 7 ? value.step : 0;
     draft.validationAttempted = value.validationAttempted === true;
-    draft.dialog = value.dialog === "info" || value.dialog === "clients" || value.dialog === "contact" || value.dialog === "terms" ? value.dialog : null;
+    draft.dialog = value.dialog === "info" || value.dialog === "clients" || value.dialog === "contact" || value.dialog === "construction" || value.dialog === "terms" ? value.dialog : null;
     draft.reference = typeof value.reference === "string" && /^ELY-[A-F0-9]{8}$/.test(value.reference) ? value.reference : "";
     const today = startOfDay(new Date(now));
     const latestMonth = new Date(today.getFullYear() + 1, today.getMonth(), 1);
