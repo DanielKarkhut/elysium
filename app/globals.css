@@ -165,6 +165,8 @@ select.booking-input { text-align-last: left; padding-right: 12px; }
 .payment-button { font-size: 13px; gap: 5px; min-height: 42px; }
 .confirmation-message { margin-top: 24px; }
 .booking-dialog { margin: auto; width: calc(100% - 36px); max-width: 420px; max-height: 85svh; overflow-y: auto; border: 1px solid var(--border); border-radius: 16px; color: var(--foreground); background: var(--background); }
+/* Shrinks to its content, for the contact icons. */
+.booking-dialog-narrow { width: fit-content; }
 .booking-dialog::backdrop { background: rgb(17 17 17 / 35%); backdrop-filter: blur(4px); }
 /* Info popup */
 .info-heading { margin: 10px 0 8px; color: var(--foreground); font-size: 11px; font-weight: 400; letter-spacing: 0.5em; line-height: 1.6; }

@@ -178,7 +178,7 @@ export function BookingFlow() {
         {CLIENTS.map((name) => <li key={name}>{name}</li>)}
       </ul>
     </BookingDialog>}
-    {!introPlaying && dialog === "contact" && <BookingDialog title="Contact" hideTitle onClose={() => setDialog(null)}>
+    {!introPlaying && dialog === "contact" && <BookingDialog title="Contact" hideTitle className="booking-dialog-narrow" onClose={() => setDialog(null)}>
       <ContactOptions />
     </BookingDialog>}
     {dialog === "terms" && <BookingDialog title="Booking terms" onClose={() => setDialog(null)}>
