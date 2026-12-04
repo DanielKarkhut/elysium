@@ -17,9 +17,7 @@ const GEAR: { category: string; items: [name: string, kind: string][] }[] = [
 
 export function StudioInfo() {
   return <>
-    <p className="info-lede">Elysium — Sound Recording Field <span className="plain-glyph">&amp;</span> Creative Abyss.</p>
     <p>A loft production suite in Brooklyn with a treated control room and an isolated vocal booth. We work with artists, producers and engineers: book by the hour for a session, by the day for a focused block, or monthly for a home base.</p>
-    <p>The space has a full kitchen and a private bathroom, so long days stay comfortable.</p>
 
     <section>
       <h3 className="info-heading">The space</h3>
@@ -43,15 +41,13 @@ export function StudioInfo() {
       ))}
     </section>
 
-    <section>
-      <h3 className="info-heading">Visit</h3>
-      {/* The display font draws @, ( and digits oddly, so contact details use a plain sans-serif. */}
-      <p className="info-contact">
-        {ADDRESS[0]}<br />{ADDRESS[1]}<br />
-        <a href={PHONE.href}>{PHONE.label}</a><br />
-        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-      </p>
-      <p>Hourly, daily and monthly bookings. Contact us for rates and availability.</p>
-    </section>
+    <p className="info-bookings">Hourly, Daily and Monthly Bookings Available.</p>
+
+    {/* The display font draws @, ( and digits oddly, so contact details use a plain sans-serif. */}
+    <p className="info-contact">
+      {ADDRESS[0]}<br />{ADDRESS[1]}<br />
+      <a href={PHONE.href}>{PHONE.label}</a><br />
+      <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+    </p>
   </>;
 }
