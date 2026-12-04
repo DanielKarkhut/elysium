@@ -1,8 +1,5 @@
 // Content of the Info popup, taken from the Elysium studio sheet (Elysium_Studio.pdf).
-
-const ADDRESS = ["1013 Grand St, 5th Floor", "Brooklyn, NY"];
-const PHONE = { label: "(201) 308-3896", href: "tel:+12013083896" };
-const EMAIL = "admin@elysium-ny.net";
+import { ADDRESS, EMAIL, PHONE } from "./contact";
 
 const SPACE = ["Treated control room", "Loft production workspace", "Isolated vocal booth"];
 const AMENITIES = ["Full kitchen and dining table", "Private bathroom", "TV and gaming", "Smoking friendly", "Free Red Bull"];
@@ -41,13 +38,14 @@ export function StudioInfo() {
       ))}
     </section>
 
-    <p className="info-bookings">Hourly, Daily and Monthly Bookings Available.</p>
-
-    {/* The display font draws @, ( and digits oddly, so contact details use a plain sans-serif. */}
-    <p className="info-contact">
-      {ADDRESS[0]}<br />{ADDRESS[1]}<br />
-      <a href={PHONE.href}>{PHONE.label}</a><br />
-      <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-    </p>
+    <section>
+      <h3 className="info-heading">Visit</h3>
+      {/* The display font draws @, ( and digits oddly, so contact details use a plain sans-serif. */}
+      <p className="info-contact">
+        {ADDRESS[0]}<br />{ADDRESS[1]}<br />
+        <a href={PHONE.href}>{PHONE.label}</a><br />
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+      </p>
+    </section>
   </>;
 }

@@ -3,6 +3,7 @@ import { useRef, type CSSProperties } from "react";
 import controlRoom from "@/public/elysium_v1/images/studio/control-room.jpg";
 import liveRoom from "@/public/elysium_v1/images/studio/live-room.jpg";
 import vocalBooth from "@/public/elysium_v1/images/studio/vocal-booth.jpg";
+import { EMAIL } from "./contact";
 import { useChromeLight } from "./useChromeLight";
 
 function ChromeFrame({ src, alt, sizes, phase, className = "" }: { src: StaticImageData; alt: string; sizes: string; phase: number; className?: string }) {
@@ -37,6 +38,8 @@ export function HomeScreen({ entering, onInfo, onBooking, onClients }: { enterin
           <ChromeFrame src={liveRoom} alt="The live room with keyboards, synths and monitors" sizes="(max-width: 639px) 58vw, 225px" phase={0.7} className="home-photo-wide" />
         </div>
       </div>
+
+      <a className="home-bookings" href={`mailto:${EMAIL}?subject=${encodeURIComponent("Booking enquiry")}`}>Hourly, Daily and Monthly Bookings Available.</a>
 
       <nav className="home-nav flex flex-col items-end" aria-label="Elysium">
         <button className="home-nav-info" onClick={onInfo}>Info</button>

@@ -54,12 +54,14 @@ button { transition: background-color 160ms ease, color 160ms ease, opacity 160m
 .home-mark { width: 62px; height: 62px; flex: none; }
 .home-word { flex: 1; margin: 0; text-align: right; font-size: clamp(25px, 8.6vw, 34px); font-weight: 400; line-height: 1; letter-spacing: 0.24em; margin-right: -0.24em; }
 /* On short phones the photos shrink so the whole home screen fits without scrolling. */
-.home-gallery { display: flex; flex-direction: column; gap: 8px; align-self: center; width: min(100%, calc((100svh - 360px) / 1.23)); min-width: 220px; }
+.home-gallery { display: flex; flex-direction: column; gap: 8px; align-self: center; width: min(100%, calc((100svh - 390px) / 1.23)); min-width: 220px; }
 .home-gallery-row { display: grid; grid-template-columns: 36fr 64fr; gap: 8px; }
 .home-photo-main .chrome-photo { aspect-ratio: 4 / 3; }
 .home-photo-wide .chrome-photo { aspect-ratio: 4 / 3; }
 .home-gallery-row .chrome-frame:not(.home-photo-wide) .chrome-photo { height: 100%; }
-.home-nav { flex: 1; justify-content: center; padding: 16px 0 12px; gap: clamp(4px, 2.2svh, 22px); line-height: 1; }
+.home-bookings { align-self: center; margin-top: 4px; padding: 6px 0; font-size: 9px; letter-spacing: 0.28em; line-height: 1.4; text-align: center; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 5px; transition: opacity 160ms ease; }
+.home-bookings:hover { opacity: 0.55; }
+.home-nav { flex: 1; justify-content: center; padding: 8px 0 10px; gap: clamp(4px, 2.2svh, 22px); line-height: 1; }
 .home-nav button { min-height: 44px; font-size: 17px; letter-spacing: 0.72em; margin-right: -0.72em; transition: opacity 160ms ease; }
 .home-nav .home-nav-info { min-height: 56px; font-size: 34px; letter-spacing: 0.78em; margin-right: -0.78em; }
 .home-nav button:hover { opacity: 0.55; }
@@ -158,7 +160,6 @@ select.booking-input { text-align-last: left; padding-right: 12px; }
 .booking-dialog { margin: auto; width: calc(100% - 36px); max-width: 420px; max-height: 85svh; overflow-y: auto; border: 1px solid var(--border); border-radius: 16px; color: var(--foreground); background: var(--background); }
 .booking-dialog::backdrop { background: rgb(17 17 17 / 35%); backdrop-filter: blur(4px); }
 /* Info popup */
-.info-bookings { padding-top: 8px; color: var(--foreground); }
 .info-heading { margin: 10px 0 8px; color: var(--foreground); font-size: 11px; font-weight: 400; letter-spacing: 0.5em; line-height: 1.6; }
 .info-subheading { margin: 12px 0 2px; color: var(--foreground); font-size: 10px; font-weight: 400; letter-spacing: 0.2em; line-height: 1.6; }
 .info-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; line-height: 1.3; }
