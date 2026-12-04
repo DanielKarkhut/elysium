@@ -40,8 +40,9 @@ button { transition: background-color 160ms ease, color 160ms ease, opacity 160m
 .intro { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding-bottom: 12svh; background: var(--background); }
 .intro-logo { position: relative; width: min(74vw, 300px); animation: intro-out 300ms ease-in 1560ms forwards; }
 .intro-logo img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; opacity: 0; animation: intro-in 280ms ease-out both; }
-.intro-mark { clip-path: inset(0 0 17% 0); }
-.intro-logo .intro-word { position: absolute; inset: 0; clip-path: inset(83% 0 0 0); animation-delay: 780ms; }
+/* The mark ends 86.4% down the logo image and the wordmark starts at 90%; split in that gap. */
+.intro-mark { clip-path: inset(0 0 12% 0); }
+.intro-logo .intro-word { position: absolute; inset: 0; clip-path: inset(88% 0 0 0); animation-delay: 780ms; }
 @keyframes intro-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes intro-out { from { opacity: 1; } to { opacity: 0; } }
 
