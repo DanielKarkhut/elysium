@@ -13,11 +13,11 @@
   --color-primary: var(--foreground);
   --color-secondary: var(--secondary);
   --color-border: var(--border);
-  --font-sans: var(--font-alien-robot), sans-serif;
+  --font-sans: var(--font-oxanium), sans-serif;
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-alien-robot), sans-serif; }
+body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-oxanium), sans-serif; }
 button, input, select { font-family: inherit; }
 button, select, input[type="checkbox"], summary { -webkit-tap-highlight-color: transparent; }
 button, select, summary { cursor: pointer; }
@@ -56,7 +56,7 @@ button { transition: background-color 160ms ease, color 160ms ease, opacity 160m
 .home-mark { width: 62px; height: 62px; flex: none; }
 /* Tracking 700 in Photoshop terms (thousandths of an em). The word is ~6.5em of glyphs plus six
    0.7em gaps, so the size is set to make that 10.8em fill the header beside the mark. */
-.home-word { flex: 1; margin: 0; text-align: right; font-size: min(27px, calc((100vw - 104px) / 10.8)); font-weight: 400; line-height: 1; letter-spacing: 0.7em; margin-right: -0.7em; white-space: nowrap; }
+.home-word { flex: 1; margin: 0; text-align: right; font-size: min(31px, calc(8.15vw - 2.5px)); font-weight: 400; line-height: 1; letter-spacing: 1em; margin-right: -1em; white-space: nowrap; }
 /* On short phones the photos shrink so the whole home screen fits without scrolling. */
 .home-gallery { display: flex; flex-direction: column; gap: 8px; align-self: center; width: min(100%, calc((100svh - 403px) / 1.23)); min-width: 220px; }
 .home-gallery-row { display: grid; grid-template-columns: 36fr 64fr; gap: 8px; }

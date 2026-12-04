@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
-const alienRobot = localFont({
-  src: "./fonts/alien-robot.ttf",
-  variable: "--font-alien-robot",
+const oxanium = localFont({
+  src: "./fonts/oxanium.ttf",
+  weight: "200 800",
+  variable: "--font-oxanium",
   display: "swap",
 });
 
@@ -23,7 +24,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${alienRobot.variable} min-h-full antialiased`}
+      className={`${oxanium.variable} min-h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
