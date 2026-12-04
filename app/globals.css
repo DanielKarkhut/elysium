@@ -184,13 +184,14 @@ select.booking-input { text-align-last: left; padding-right: 12px; }
 .client-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 12px; row-gap: 0.9em; margin: 0; padding: 0; list-style: none; font-size: min(11px, calc((100vw - 96px) / 30)); line-height: 1.4; }
 .client-columns li { white-space: nowrap; }
 
-/* Contact popup: three square tiles, one above the other. */
-.contact-tiles { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.contact-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: min(100%, 160px); aspect-ratio: 1; padding: 10px; border: 1px solid var(--foreground); border-radius: 14px; color: var(--foreground); text-align: center; transition: background-color 160ms ease, color 160ms ease; }
-.contact-tile:active { background: var(--foreground); color: var(--background); }
-@media (hover: hover) { .contact-tile:hover { background: var(--foreground); color: var(--background); } }
-.contact-value { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; font-size: 12px; line-height: 1.3; white-space: nowrap; }
-.contact-caption { font-size: 8px; letter-spacing: 0.24em; line-height: 1.5; opacity: 0.65; text-wrap: balance; }
+/* Contact popup: big icons down the middle, each with its word in upright vertical letters to the right.
+   The empty first column matches the word column so the icons stay centred. */
+.contact-options { display: flex; flex-direction: column; gap: clamp(14px, 3svh, 28px); padding: 8px 0; }
+.contact-option { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 14px; width: 100%; color: var(--foreground); transition: opacity 160ms ease; }
+.contact-option:active { opacity: 0.55; }
+@media (hover: hover) { .contact-option:hover { opacity: 0.55; } }
+.contact-icon { grid-column: 2; width: clamp(68px, 13svh, 96px); height: auto; }
+.contact-word { grid-column: 3; justify-self: start; writing-mode: vertical-rl; text-orientation: upright; font-size: 11px; letter-spacing: 0.15em; line-height: 1; text-transform: uppercase; }
 .client-columns li:nth-child(even) { text-align: right; }
 
 @media (min-width: 640px) {

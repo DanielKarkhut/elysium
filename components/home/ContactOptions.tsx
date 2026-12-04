@@ -1,8 +1,9 @@
-// Content of the bookings popup: Instagram opens the profile, email and phone copy to the clipboard.
+// Content of the bookings popup: big icons, each with a word set in vertical letters beside it.
+// Instagram opens the profile; email and phone copy to the clipboard.
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { EMAIL, INSTAGRAM, PHONE } from "./contact";
 
-const ICON = { width: 26, height: 26, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.4, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
+const ICON = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.1, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true, className: "contact-icon" } as const;
 
 const InstagramIcon = () => <svg {...ICON}><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor" /></svg>;
 const EmailIcon = () => <svg {...ICON}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 6.5 8.5 6.5 8.5-6.5" /></svg>;
@@ -27,16 +28,9 @@ async function copyText(text: string) {
   }
 }
 
-function Tile({ icon, value, caption }: { icon: ReactNode; value: string; caption: string }) {
-  return <>
-    {icon}
-    {/* The display font draws @, ( and digits oddly, so the details use a plain sans-serif. */}
-    <span className="contact-value">{value}</span>
-    <span className="contact-caption" aria-live="polite">{caption}</span>
-  </>;
-}
+const Word = ({ children }: { children: ReactNode }) => <span className="contact-word" aria-hidden="true">{children}</span>;
 
-function CopyTile({ icon, value, label }: { icon: ReactNode; value: string; label: string }) {
+function CopyOption({ icon, value, label }: { icon: ReactNode; value: string; label: string }) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
   const timer = useRef<number>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -46,18 +40,21 @@ function CopyTile({ icon, value, label }: { icon: ReactNode; value: string; labe
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setState("idle"), 1800);
   };
-  const caption = state === "copied" ? "Copied" : state === "failed" ? "Could not copy" : "Press to copy";
-  return <button type="button" className="contact-tile" onClick={copy} aria-label={`${label}: ${value}. Press to copy`}>
-    <Tile icon={icon} value={value} caption={caption} />
+  const word = state === "copied" ? "Copied" : state === "failed" ? "Failed" : "Copy";
+  return <button type="button" className="contact-option" onClick={copy} aria-label={`Copy ${label.toLowerCase()} ${value}`}>
+    {icon}
+    <Word>{word}</Word>
+    <span className="sr-only" aria-live="polite">{state === "copied" ? `${label} copied` : state === "failed" ? "Could not copy" : ""}</span>
   </button>;
 }
 
 export function ContactOptions() {
-  return <div className="contact-tiles">
-    <a className="contact-tile" href={INSTAGRAM.href} target="_blank" rel="noopener noreferrer" aria-label={`Instagram ${INSTAGRAM.handle}, opens in a new tab`}>
-      <Tile icon={<InstagramIcon />} value={INSTAGRAM.handle} caption="Go to our Instagram" />
+  return <div className="contact-options">
+    <a className="contact-option" href={INSTAGRAM.href} target="_blank" rel="noopener noreferrer" aria-label={`Go to our Instagram, ${INSTAGRAM.handle}, opens in a new tab`}>
+      <InstagramIcon />
+      <Word>Go to</Word>
     </a>
-    <CopyTile icon={<EmailIcon />} value={EMAIL} label="Email" />
-    <CopyTile icon={<PhoneIcon />} value={PHONE.label} label="Phone" />
+    <CopyOption icon={<EmailIcon />} value={EMAIL} label="Email" />
+    <CopyOption icon={<PhoneIcon />} value={PHONE.label} label="Phone" />
   </div>;
 }
