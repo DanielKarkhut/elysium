@@ -38,7 +38,10 @@ export function HomeScreen({ entering, onInfo, onBooking, onClients, onContact }
         </div>
       </div>
 
-      <button type="button" className="home-bookings" onClick={onContact}>Hourly, Daily and Monthly Bookings Available.</button>
+      <button type="button" className="home-bookings" onClick={onContact}>
+        <span className="block">Artists - Producers - Engineers</span>
+        <span className="block">Hourly, Daily and Monthly Bookings Available.</span>
+      </button>
 
       <nav className="home-nav flex flex-col items-end" aria-label="Elysium">
         <button className="home-nav-info" onClick={onInfo}>Info</button>

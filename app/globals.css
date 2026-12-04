@@ -58,13 +58,23 @@ button { transition: background-color 160ms ease, color 160ms ease, opacity 160m
    0.7em gaps, so the size is set to make that 10.8em fill the header beside the mark. */
 .home-word { flex: 1; margin: 0; text-align: right; font-size: min(27px, calc((100vw - 104px) / 10.8)); font-weight: 400; line-height: 1; letter-spacing: 0.7em; margin-right: -0.7em; white-space: nowrap; }
 /* On short phones the photos shrink so the whole home screen fits without scrolling. */
-.home-gallery { display: flex; flex-direction: column; gap: 8px; align-self: center; width: min(100%, calc((100svh - 390px) / 1.23)); min-width: 220px; }
+.home-gallery { display: flex; flex-direction: column; gap: 8px; align-self: center; width: min(100%, calc((100svh - 403px) / 1.23)); min-width: 220px; }
 .home-gallery-row { display: grid; grid-template-columns: 36fr 64fr; gap: 8px; }
 .home-photo-main .chrome-photo { aspect-ratio: 4 / 3; }
 .home-photo-wide .chrome-photo { aspect-ratio: 4 / 3; }
 .home-gallery-row .chrome-frame:not(.home-photo-wide) .chrome-photo { height: 100%; }
-.home-bookings { align-self: center; margin-top: 4px; padding: 6px 0; font-size: 9px; letter-spacing: 0.28em; line-height: 1.4; text-align: center; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 5px; transition: opacity 160ms ease; }
+.home-bookings { align-self: center; margin-top: 4px; padding: 6px 0; font-size: 9px; letter-spacing: 0.28em; line-height: 1.4; text-align: center; text-wrap: balance; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 5px; transition: opacity 160ms ease; }
 .home-bookings:hover { opacity: 0.55; }
+/* A chrome glint sweeps across the bookings line every few seconds, hinting that it can be pressed.
+   The text is painted by a gradient clipped to the letters; the band is parked off to the side between sweeps. */
+.home-screen.is-in .home-bookings {
+  color: transparent;
+  background: linear-gradient(100deg, var(--foreground) 42%, #8d949c 46%, #e9edf1 50%, #8d949c 54%, var(--foreground) 58%) 100% 0 / 250% 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: bookings-sheen 6s ease-in-out 1.2s infinite;
+}
+@keyframes bookings-sheen { 0% { background-position: 100% 0; } 36%, 100% { background-position: 0 0; } }
 .home-nav { flex: 1; justify-content: center; padding: 8px 0 10px; gap: clamp(4px, 2.2svh, 22px); line-height: 1; }
 .home-nav button { min-height: 44px; font-size: 17px; letter-spacing: 0.72em; margin-right: -0.72em; transition: opacity 160ms ease; }
 .home-nav .home-nav-info { min-height: 56px; font-size: 34px; letter-spacing: 0.78em; margin-right: -0.78em; }
@@ -168,6 +178,13 @@ select.booking-input { text-align-last: left; padding-right: 12px; }
 /* Shrinks to its content, for the contact icons. */
 .booking-dialog-narrow { width: fit-content; }
 .booking-dialog-notice { max-width: 320px; text-align: center; text-wrap: balance; cursor: pointer; }
+.contact-lines { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.contact-line { display: inline-flex; align-items: baseline; gap: 10px; min-height: 40px; padding: 8px 4px; color: var(--foreground); cursor: copy; transition: opacity 160ms ease; }
+a.contact-line { cursor: pointer; }
+.contact-line:active { opacity: 0.55; }
+@media (hover: hover) { .contact-line:hover { opacity: 0.55; } }
+.contact-line-value { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; font-size: 15px; line-height: 1.4; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 4px; }
+.contact-line-hint { font-size: 8px; letter-spacing: 0.24em; line-height: 1; text-transform: uppercase; color: var(--secondary); }
 .notice-hint { padding-top: 8px; color: var(--foreground); font-size: 9px; letter-spacing: 0.28em; }
 .booking-dialog::backdrop { background: rgb(17 17 17 / 35%); backdrop-filter: blur(4px); }
 /* Info popup */
@@ -220,4 +237,5 @@ select.booking-input { text-align-last: left; padding-right: 12px; }
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
   .intro { display: none; }
   .home-screen.is-waiting, .home-screen.is-in { opacity: 1; animation: none; }
+  .home-screen.is-in .home-bookings { animation: none; }
 }

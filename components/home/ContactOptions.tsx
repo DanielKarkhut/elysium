@@ -30,7 +30,8 @@ async function copyText(text: string) {
 
 const Word = ({ children }: { children: ReactNode }) => <span className="contact-word" aria-hidden="true">{children}</span>;
 
-function CopyOption({ icon, value, label }: { icon: ReactNode; value: string; label: string }) {
+// Copies a value on demand and reports "Copied" (or "Failed") for a moment afterwards.
+function useCopy(value: string, label: string) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
   const timer = useRef<number>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -41,11 +42,39 @@ function CopyOption({ icon, value, label }: { icon: ReactNode; value: string; la
     timer.current = window.setTimeout(() => setState("idle"), 1800);
   };
   const word = state === "copied" ? "Copied" : state === "failed" ? "Failed" : "Copy";
+  const status = <span className="sr-only" aria-live="polite">{state === "copied" ? `${label} copied` : state === "failed" ? "Could not copy" : ""}</span>;
+  return { copy, word, status };
+}
+
+function CopyOption({ icon, value, label }: { icon: ReactNode; value: string; label: string }) {
+  const { copy, word, status } = useCopy(value, label);
   return <button type="button" className="contact-option" onClick={copy} aria-label={`Copy ${label.toLowerCase()} ${value}`}>
     {icon}
     <Word>{word}</Word>
-    <span className="sr-only" aria-live="polite">{state === "copied" ? `${label} copied` : state === "failed" ? "Could not copy" : ""}</span>
+    {status}
   </button>;
+}
+
+// The display font draws @, ( and digits oddly, so the details use a plain sans-serif.
+function CopyLine({ value, label }: { value: string; label: string }) {
+  const { copy, word, status } = useCopy(value, label);
+  return <button type="button" className="contact-line" onClick={copy} aria-label={`Copy ${label.toLowerCase()} ${value}`}>
+    <span className="contact-line-hint" aria-hidden="true">{word}</span>
+    <span className="contact-line-value">{value}</span>
+    {status}
+  </button>;
+}
+
+// The written-out details, one per line with its action word on the left: Instagram opens the profile, email and phone copy.
+export function ContactLines() {
+  return <div className="contact-lines">
+    <a className="contact-line" href={INSTAGRAM.href} target="_blank" rel="noopener noreferrer" aria-label={`Go to our Instagram, ${INSTAGRAM.handle}, opens in a new tab`}>
+      <span className="contact-line-hint" aria-hidden="true">Go to</span>
+      <span className="contact-line-value">{INSTAGRAM.handle}</span>
+    </a>
+    <CopyLine value={EMAIL} label="Email" />
+    <CopyLine value={PHONE.label} label="Phone" />
+  </div>;
 }
 
 export function ContactOptions() {

@@ -2,7 +2,7 @@
 
 import { useCallback, useState, type FormEvent } from "react";
 import { CLIENTS } from "@/components/home/clients";
-import { ContactOptions } from "@/components/home/ContactOptions";
+import { ContactLines, ContactOptions } from "@/components/home/ContactOptions";
 import { HomeScreen } from "@/components/home/HomeScreen";
 import { StudioInfo } from "@/components/home/StudioInfo";
 import { IntroSequence } from "@/components/home/IntroSequence";
@@ -183,7 +183,7 @@ export function BookingFlow() {
     </BookingDialog>}
     {/* Online booking is not live yet, so Booking shows this instead of starting the booking steps. */}
     {!introPlaying && dialog === "construction" && <BookingDialog title="Under construction" closeOnPress className="booking-dialog-notice" onClose={() => setDialog(null)}>
-      <p>Online booking is on its way.</p>
+      <ContactLines />
       <p className="notice-hint">Press anywhere to go back</p>
     </BookingDialog>}
     {dialog === "terms" && <BookingDialog title="Booking terms" onClose={() => setDialog(null)}>
