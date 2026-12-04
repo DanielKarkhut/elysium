@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import footerArtwork from "@/public/elysium_v1/images/elysium_high_res_footer.jpg";
+import footerArtwork from "@/public/elysium_v1/images/footer_swatches.png";
 import { Logo } from "./Logo";
 
 const STEP_NAMES = ["Welcome", "Customer information", "Select a date", "Available time ranges", "Select your times", "Review booking", "Payment", "Booking confirmation"];
@@ -44,7 +44,7 @@ export function BookingLayout({ step, onBack, children }: { step: number; onBack
         {children}
       </main>
       <footer className="booking-footer">
-        <Image src={footerArtwork} sizes="(max-width: 639px) 90vw, 350px" alt="Elysium. Sound Recording Field & Creative Abyss." className="h-auto w-full mix-blend-multiply" />
+        <Image src={footerArtwork} sizes="(max-width: 639px) 90vw, 350px" alt="" className="h-auto w-full mix-blend-multiply" />
       </footer>
       <div aria-hidden="true" className={`scroll-fade${moreBelow ? "" : " is-hidden"}`} />
     </div>
