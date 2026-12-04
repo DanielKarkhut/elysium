@@ -27,7 +27,7 @@ button, a, input, select, summary { outline-offset: 5px; }
 button { transition: background-color 160ms ease, color 160ms ease, opacity 160ms ease; }
 ::selection { background: var(--foreground); color: var(--background); }
 
-.booking-shell { --booking-width: 390px; --booking-gutter: 24px; --footer-padding: 8px; --footer-height: calc((min(100vw, var(--booking-width)) - 2 * var(--booking-gutter)) * var(--footer-image-ratio) + 2 * var(--footer-padding)); min-height: 100svh; padding-top: max(18px, env(safe-area-inset-top)); padding-bottom: calc(var(--footer-height) + env(safe-area-inset-bottom)); }
+.booking-shell { --booking-width: 390px; --booking-gutter: 24px; --footer-padding: 3px; --footer-height: calc((min(100vw, var(--booking-width)) - 2 * var(--booking-gutter)) * var(--footer-image-ratio) + 2 * var(--footer-padding)); min-height: 100svh; padding-top: max(18px, env(safe-area-inset-top)); padding-bottom: calc(var(--footer-height) + env(safe-area-inset-bottom)); }
 .booking-header { min-height: 142px; padding-top: 8px; }
 .back-button { color: var(--secondary); margin-top: 6px; }
 .back-button:hover { background: var(--border); color: var(--foreground); }
@@ -35,13 +35,68 @@ button { transition: background-color 160ms ease, color 160ms ease, opacity 160m
 .logo-booking { width: 210px; justify-self: center; }
 .logo-booking .logo-mark { width: 140px; height: 140px; margin-top: -20px; }
 .logo-booking .logo-word { font-size: 9px; letter-spacing: 0.65em; padding-left: 0.65em; align-self: flex-end; margin-top: -25px; transform: translateX(30px); }
-.logo-landing { width: 290px; max-width: 100%; }
-.logo-landing .logo-mark { width: 248px; height: 248px; }
-.logo-landing .logo-word { margin-top: -22px; font-size: 23px; letter-spacing: 0.48em; padding-left: 0.48em; }
-.landing-content { padding-top: clamp(110px, 19svh, 190px); }
-.landing-nav { margin-top: clamp(95px, 17svh, 150px); gap: 20px; font-size: 12px; letter-spacing: 0.42em; }
-.landing-nav button { min-height: 44px; }
-.landing-nav button:hover { color: var(--secondary); }
+
+/* Intro: mark fades in, holds 0.5s, wordmark fades in, holds 0.5s, logo fades out. */
+.intro { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding-bottom: 12svh; background: var(--background); }
+.intro-logo { position: relative; width: min(74vw, 300px); animation: intro-out 300ms ease-in 1560ms forwards; }
+.intro-logo img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; opacity: 0; animation: intro-in 280ms ease-out both; }
+.intro-mark { clip-path: inset(0 0 17% 0); }
+.intro-logo .intro-word { position: absolute; inset: 0; clip-path: inset(83% 0 0 0); animation-delay: 780ms; }
+@keyframes intro-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes intro-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* Home */
+.home-screen { gap: 14px; padding-top: 2px; }
+.home-screen.is-waiting { opacity: 0; }
+.home-screen.is-in { animation: intro-in 450ms ease-out both; }
+.home-header { gap: 4px; margin: 0 -2px 0 -8px; }
+.home-mark { width: 62px; height: 62px; flex: none; }
+.home-word { flex: 1; margin: 0; text-align: right; font-size: clamp(25px, 8.6vw, 34px); font-weight: 400; line-height: 1; letter-spacing: 0.24em; margin-right: -0.24em; }
+/* On short phones the photos shrink so the whole home screen fits without scrolling. */
+.home-gallery { display: flex; flex-direction: column; gap: 8px; align-self: center; width: min(100%, calc((100svh - 360px) / 1.23)); min-width: 220px; }
+.home-gallery-row { display: grid; grid-template-columns: 36fr 64fr; gap: 8px; }
+.home-photo-main .chrome-photo { aspect-ratio: 4 / 3; }
+.home-photo-wide .chrome-photo { aspect-ratio: 4 / 3; }
+.home-gallery-row .chrome-frame:not(.home-photo-wide) .chrome-photo { height: 100%; }
+.home-nav { flex: 1; justify-content: center; padding: 16px 0 12px; gap: clamp(4px, 2.2svh, 22px); line-height: 1; }
+.home-nav button { min-height: 44px; font-size: 17px; letter-spacing: 0.72em; margin-right: -0.72em; transition: opacity 160ms ease; }
+.home-nav .home-nav-info { min-height: 56px; font-size: 34px; letter-spacing: 0.78em; margin-right: -0.78em; }
+.home-nav button:hover { opacity: 0.55; }
+
+/* Chrome picture frame. --tx/--ty (-1…1) come from useChromeLight; --phase offsets each frame.
+   Each side is a rounded rail with mitred corners: a full sky/horizon/ground reflection runs
+   across its thickness and rolls as the light moves. A soft environment wash (::before) and a
+   sweeping sheen plus travelling glint (::after) are blended over the rails so highlights
+   slide along the frame. */
+.chrome-frame {
+  --edge: 6px;
+  --lx: calc(var(--tx, 0) + var(--phase, 0) * 0.6);
+  --ly: calc(var(--ty, 0) - var(--phase, 0) * 0.4);
+  --rx: calc(var(--tx, 0) * 26%);
+  --ry: calc(var(--ty, 0) * 26%);
+  --rail-x: #26292d calc(-30% + var(--rx)), #4c5157 calc(-8% + var(--rx)), #9aa1a9 calc(4% + var(--rx)), #f2f5f8 calc(15% + var(--rx)), #ffffff calc(22% + var(--rx)), #c9ced4 calc(31% + var(--rx)), #6d737a calc(41% + var(--rx)), #141619 calc(50% + var(--rx)), #3a3d42 calc(56% + var(--rx)), #a0988c calc(66% + var(--rx)), #ebe7e0 calc(76% + var(--rx)), #ffffff calc(82% + var(--rx)), #a3a9b0 calc(91% + var(--rx)), #3d4045 calc(100% + var(--rx)), #1e2023 calc(125% + var(--rx));
+  --rail-y: #26292d calc(-30% + var(--ry)), #4c5157 calc(-8% + var(--ry)), #9aa1a9 calc(4% + var(--ry)), #f2f5f8 calc(15% + var(--ry)), #ffffff calc(22% + var(--ry)), #c9ced4 calc(31% + var(--ry)), #6d737a calc(41% + var(--ry)), #141619 calc(50% + var(--ry)), #3a3d42 calc(56% + var(--ry)), #a0988c calc(66% + var(--ry)), #ebe7e0 calc(76% + var(--ry)), #ffffff calc(82% + var(--ry)), #a3a9b0 calc(91% + var(--ry)), #3d4045 calc(100% + var(--ry)), #1e2023 calc(125% + var(--ry));
+  position: relative; isolation: isolate; padding: var(--edge); border-radius: 2px; background: #6b7077;
+  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.45), 0 0.5px 1px rgb(0 0 0 / 0.3), 0 10px 18px -10px rgb(0 0 0 / 0.45);
+}
+.chrome-frame::before, .chrome-frame::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+/* environment wash: brighter where the sky reflects, darker towards the floor */
+.chrome-frame::before {
+  mix-blend-mode: soft-light;
+  background: linear-gradient(160deg, #ffffff 0%, #d4dae2 22%, #575d66 44%, #1a1c20 52%, #8e8476 62%, #f4f1ec 78%, #6c7178 100%) calc(50% + var(--lx) * 30%) calc(50% + var(--ly) * 55%) / 240% 300%;
+}
+.chrome-frame::after {
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(closest-side, rgb(255 255 255 / 1), rgb(255 255 255 / 0.55) 30%, rgb(255 255 255 / 0)) calc(50% + var(--lx) * 115%) calc(50% + var(--ly) * 115%) / 38% 38% no-repeat,
+    linear-gradient(112deg, transparent 42%, rgb(255 255 255 / 0.5) 48%, rgb(255 255 255 / 0.85) 50%, rgb(255 255 255 / 0.5) 52%, transparent 58%) calc(50% - var(--lx) * 75%) 0 / 320% 100% no-repeat;
+}
+.chrome-rail { position: absolute; pointer-events: none; }
+.chrome-rail-t { top: 0; left: 0; right: 0; height: var(--edge); background: linear-gradient(to bottom, var(--rail-y)); clip-path: polygon(0 0, 100% 0, calc(100% - var(--edge)) 100%, var(--edge) 100%); }
+.chrome-rail-b { bottom: 0; left: 0; right: 0; height: var(--edge); background: linear-gradient(to top, var(--rail-y)); clip-path: polygon(var(--edge) 0, calc(100% - var(--edge)) 0, 100% 100%, 0 100%); }
+.chrome-rail-l { top: 0; bottom: 0; left: 0; width: var(--edge); background: linear-gradient(to right, var(--rail-x)); clip-path: polygon(0 0, 100% var(--edge), 100% calc(100% - var(--edge)), 0 100%); }
+.chrome-rail-r { top: 0; bottom: 0; right: 0; width: var(--edge); background: linear-gradient(to left, var(--rail-x)); clip-path: polygon(0 var(--edge), 100% 0, 100% 100%, 0 calc(100% - var(--edge))); }
+.chrome-photo { position: relative; z-index: 1; overflow: hidden; background: #111; box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.75), 0 0 2px 0.5px rgb(0 0 0 / 0.35); }
 .booking-footer { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; align-items: flex-end; width: 100%; max-width: var(--booking-width); padding: var(--footer-padding) var(--booking-gutter) calc(var(--footer-padding) + env(safe-area-inset-bottom)); background: var(--background); }
 
 .primary-button { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 42px; padding: 5px 10px; border: 1px solid var(--foreground); border-radius: 23px; font-size: 25px; line-height: 1.1; text-align: center; }
@@ -101,16 +156,34 @@ select.booking-input { text-align-last: left; padding-right: 12px; }
 .confirmation-message { margin-top: 24px; }
 .booking-dialog { margin: auto; width: calc(100% - 36px); max-width: 420px; max-height: 85svh; overflow-y: auto; border: 1px solid var(--border); border-radius: 16px; color: var(--foreground); background: var(--background); }
 .booking-dialog::backdrop { background: rgb(17 17 17 / 35%); backdrop-filter: blur(4px); }
+/* Info popup */
+.info-lede { color: var(--foreground); }
+.info-heading { margin: 10px 0 8px; color: var(--foreground); font-size: 11px; font-weight: 400; letter-spacing: 0.5em; line-height: 1.6; }
+.info-subheading { margin: 12px 0 2px; color: var(--foreground); font-size: 10px; font-weight: 400; letter-spacing: 0.2em; line-height: 1.6; }
+.info-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; line-height: 1.3; }
+.info-tags li { padding: 5px 10px; border: 1px solid var(--border); border-radius: 9999px; font-size: 10px; }
+.info-gear { margin: 0; }
+.info-gear div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--border); line-height: 1.35; }
+.info-gear dt { color: var(--foreground); font-size: 11px; }
+.info-gear dd { margin: 0; font-size: 9px; text-align: right; }
+.info-contact { color: var(--foreground); font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; font-size: 13px; line-height: 1.8; }
+.plain-glyph { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
+.info-contact a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--border); }
+
+/* Two artists per line, read left to right: left column hugs the left edge, right column the right.
+   Names never wrap; the text scales so the widest name ("Elegy for Lenore", ~15× the font size)
+   fits half of the popup on any phone. 96px = popup margins + padding + column gap. */
+.client-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 12px; row-gap: 0.9em; margin: 0; padding: 0; list-style: none; font-size: min(11px, calc((100vw - 96px) / 30)); line-height: 1.4; }
+.client-columns li { white-space: nowrap; }
+.client-columns li:nth-child(even) { text-align: right; }
 
 @media (min-width: 640px) {
   .booking-shell { --booking-width: 430px; --booking-gutter: 40px; min-height: max(820px, 100svh); padding-top: max(28px, calc((100svh - 810px) / 2)); }
   .customer-next { margin-top: 48px; }
-  .landing-content { padding-top: clamp(125px, 19svh, 220px); }
 }
 
 @media (max-width: 359px) {
   .booking-shell { --booking-gutter: 18px; padding-left: 18px; padding-right: 18px; }
-  .logo-landing .logo-word { font-size: 21px; }
   .booking-header { min-height: 135px; }
   .primary-button { font-size: 21px; }
   .customer-next { font-size: 16px; }
@@ -124,4 +197,6 @@ select.booking-input { text-align-last: left; padding-right: 12px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+  .intro { display: none; }
+  .home-screen.is-waiting, .home-screen.is-in { opacity: 1; animation: none; }
 }

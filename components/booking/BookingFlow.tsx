@@ -1,6 +1,10 @@
 "use client";
 
-import { type FormEvent } from "react";
+import { useCallback, useState, type FormEvent } from "react";
+import { CLIENTS } from "@/components/home/clients";
+import { HomeScreen } from "@/components/home/HomeScreen";
+import { StudioInfo } from "@/components/home/StudioInfo";
+import { IntroSequence } from "@/components/home/IntroSequence";
 import { ROOMS, MINIMUM_MINUTES, formatDate, getAvailability, getPricing, isValidTimeRange, money, startOfDay, dateKey, timeOptions, type Booking, type Customer, type RoomId, type TimeRange } from "@/lib/booking";
 import { AvailabilitySlot } from "./AvailabilitySlot";
 import { BookingDialog } from "./BookingDialog";
@@ -8,7 +12,6 @@ import { BookingInput } from "./BookingInput";
 import { BookingLayout } from "./BookingLayout";
 import { BookingSummary } from "./BookingSummary";
 import { CalendarPicker } from "./CalendarPicker";
-import { Logo } from "./Logo";
 import { PrimaryButton } from "./PrimaryButton";
 import { TimeSelector } from "./TimeSelector";
 import { BOOKING_TERMS_VERSION, bookingDetails, customerErrors, hasAcceptedTerms, parseBookingDate } from "@/lib/booking-session";
@@ -16,7 +19,12 @@ import { useBookingSession } from "./useBookingSession";
 
 export function BookingFlow() {
   const { snapshot, update, reset } = useBookingSession();
-  if (!snapshot) return <div role="status" className="p-8 text-center text-sm text-secondary">Restoring your booking…</div>;
+  const [introPlaying, setIntroPlaying] = useState(true);
+  const finishIntro = useCallback(() => setIntroPlaying(false), []);
+  // The intro only greets visitors on the home screen; a restored booking skips straight to its step.
+  if (introPlaying && snapshot && snapshot.draft.step !== 0) setIntroPlaying(false);
+  const intro = introPlaying && <IntroSequence onDone={finishIntro} />;
+  if (!snapshot) return <>{intro}<div role="status" className="p-8 text-center text-sm text-secondary">Restoring your booking…</div></>;
 
   const { draft, notice, storageUnavailable } = snapshot;
   const { step, customer, start, end, dialog, reference } = draft;
@@ -27,7 +35,7 @@ export function BookingFlow() {
   const accepted = hasAcceptedTerms(draft);
   const errors = draft.validationAttempted ? customerErrors(customer) : {};
   const setStep = (next: number) => update({ step: next });
-  const setDialog = (next: "info" | "terms" | null) => update({ dialog: next });
+  const setDialog = (next: "info" | "clients" | "terms" | null) => update({ dialog: next });
 
   const availability = date ? getAvailability(date) : [];
   const validTimes = !!range && isValidTimeRange(range, start, end);
@@ -73,19 +81,12 @@ export function BookingFlow() {
   }
 
   return <>
+    {intro}
     {(notice || storageUnavailable) && <p role="status" className="mx-auto max-w-[430px] px-6 pt-4 text-center text-[11px] text-secondary">
       {notice}{notice && storageUnavailable ? " " : ""}{storageUnavailable ? "Your browser cannot save this booking. Refreshing may lose your progress." : ""}
     </p>}
     <BookingLayout step={step} onBack={goBack}>
-      {step === 0 && <div className="landing-content flex flex-1 flex-col items-center">
-        <h1 className="sr-only">Elysium studio booking</h1>
-        <Logo landing />
-        <nav className="landing-nav flex items-center justify-center" aria-label="Get started">
-          <button onClick={() => setDialog("info")}>Info</button>
-          <span aria-hidden="true">|</span>
-          <button onClick={() => setStep(1)}>Booking</button>
-        </nav>
-      </div>}
+      {step === 0 && <HomeScreen entering={introPlaying ? "waiting" : "in"} onInfo={() => setDialog("info")} onBooking={() => setStep(1)} onClients={() => setDialog("clients")} />}
 
       {step === 1 && <form className="customer-form flex flex-1 flex-col" onSubmit={submitCustomer} noValidate>
         <h1 className="sr-only">Customer information</h1>
@@ -168,10 +169,13 @@ export function BookingFlow() {
       </section>}
     </BookingLayout>
 
-    {dialog === "info" && <BookingDialog title="Space to create." onClose={() => setDialog(null)}>
-      <p>Elysium — Sound Recording Field & Creative Abyss.</p>
-      <p>Choose your room, find your time, and make something yours. Sessions start at $50 per hour, with a one hour minimum.</p>
-      <p>This is a booking preview with mock availability and pricing. No reservation, payment, email, or text is sent.</p>
+    {!introPlaying && dialog === "info" && <BookingDialog title="Space to create." onClose={() => setDialog(null)}>
+      <StudioInfo />
+    </BookingDialog>}
+    {!introPlaying && dialog === "clients" && <BookingDialog title="Clients" onClose={() => setDialog(null)}>
+      <ul className="client-columns">
+        {CLIENTS.map((name) => <li key={name}>{name}</li>)}
+      </ul>
     </BookingDialog>}
     {dialog === "terms" && <BookingDialog title="Booking terms" onClose={() => setDialog(null)}>
       <p>A 50% deposit is due when booking. The remaining balance is due at the session. The deposit is forfeited if the booking is cancelled.</p>
