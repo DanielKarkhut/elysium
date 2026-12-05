@@ -39,7 +39,7 @@ export function HomeScreen({ entering, onInfo, onBooking, onClients, onContact }
       </div>
 
       <button type="button" className="home-bookings" onClick={onContact}>
-        <span className="block">Artists - Producers - Engineers</span>
+        <span className="block">Artists · Producers · Engineers</span>
         <span className="block">Hourly, Daily and Monthly Bookings Available.</span>
       </button>
 

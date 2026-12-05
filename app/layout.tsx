@@ -9,7 +9,7 @@ const oxanium = localFont({
   display: "swap",
 });
 
-// Kept only for the big "elysium" wordmark on the home page.
+// The home screen's display face (everything there but the roles line).
 const alienRobot = localFont({
   src: "./fonts/alien-robot.ttf",
   variable: "--font-alien-robot",

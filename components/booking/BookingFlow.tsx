@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useState, type FormEvent } from "react";
-import { CLIENTS } from "@/components/home/clients";
+import { ClientList } from "@/components/home/ClientList";
 import { ContactLines, ContactOptions } from "@/components/home/ContactOptions";
 import { HomeScreen } from "@/components/home/HomeScreen";
 import { StudioInfo } from "@/components/home/StudioInfo";
@@ -174,9 +174,7 @@ export function BookingFlow() {
       <StudioInfo />
     </BookingDialog>}
     {!introPlaying && dialog === "clients" && <BookingDialog title="Clients" onClose={() => setDialog(null)}>
-      <ul className="client-columns">
-        {CLIENTS.map((name) => <li key={name}>{name}</li>)}
-      </ul>
+      <ClientList />
     </BookingDialog>}
     {!introPlaying && dialog === "contact" && <BookingDialog title="Contact" hideTitle className="booking-dialog-narrow" onClose={() => setDialog(null)}>
       <ContactOptions />

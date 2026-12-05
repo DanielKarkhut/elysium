@@ -1,5 +1,5 @@
 // Artists who have worked at Elysium. Add names anywhere: the Clients popup shows them
-// alphabetically (ignoring case, numbers in numeric order), reading left to right.
+// alphabetically (ignoring case, numbers in numeric order), in one dotted paragraph.
 const NAMES = [
   "Xaviersobased", "B0yg1rl", "Ghost Mountain",
   "Realyungphil", "Turnabout", "Bloody Shield", "Sub9k",
