@@ -1,0 +1,51 @@
+// Content of the Info popup, taken from the Elysium studio sheet (Elysium_Studio.pdf).
+import { ADDRESS, EMAIL, INSTAGRAM, PHONE } from "./contact";
+
+const SPACE = ["Treated control room", "Loft production workspace", "Isolated vocal booth"];
+const AMENITIES = ["Full kitchen and dining table", "Private bathroom", "TV and gaming", "Smoking friendly", "Free Red Bull"];
+
+const GEAR: { category: string; items: [name: string, kind: string][] }[] = [
+  { category: "Microphones", items: [["Neumann TLM 102", "Large-diaphragm condenser"], ["Warm Audio WA-87", "Large-diaphragm condenser"]] },
+  { category: "Preamps and interfaces", items: [["Neve 1073", "Mic preamp / EQ"], ["Universal Audio Apollo Twin", "Interface"], ["Focusrite 4i4", "Interface"]] },
+  { category: "Software", items: [["Pro Tools", "Recording software"], ["Ableton Live", "Recording software"], ["FL Studio", "Recording software"]] },
+  { category: "Monitoring", items: [["Neumann KH 80", "Studio monitors"], ["Kali Audio LP-8", "Studio monitors"], ["KRK Rokit 8", "Studio monitors"], ["Yamaha HS8S", "Subwoofer"]] },
+  { category: "Instruments", items: [["Access Virus", "Synthesizer"], ["Behringer Poly D", "Synthesizer"], ["Vintage synths", "A variety"], ["Electric guitars", "A selection"], ["Guitar pedals", "A variety"], ["MIDI keyboards", "Various"]] },
+];
+
+export function StudioInfo() {
+  return <>
+    <p>A loft production suite in Brooklyn with a treated control room and an isolated vocal booth. We work with artists, producers and engineers: book by the hour for a session, by the day for a focused block, or monthly for a home base.</p>
+
+    <section>
+      <h3 className="info-heading">The space</h3>
+      <ul className="info-tags">{SPACE.map((item) => <li key={item}>{item}</li>)}</ul>
+    </section>
+
+    <section>
+      <h3 className="info-heading">Amenities</h3>
+      <ul className="info-tags">{AMENITIES.map((item) => <li key={item}>{item}</li>)}</ul>
+    </section>
+
+    <section>
+      <h3 className="info-heading">Gear</h3>
+      {GEAR.map(({ category, items }) => (
+        <div key={category} className="info-gear-group">
+          <h4 className="info-subheading">{category}</h4>
+          <dl className="info-gear">
+            {items.map(([name, kind]) => <div key={name}><dt>{name}</dt><dd>{kind}</dd></div>)}
+          </dl>
+        </div>
+      ))}
+    </section>
+
+    <section>
+      <h3 className="info-heading">Visit</h3>
+      <p className="info-contact">
+        {ADDRESS[0]}<br />{ADDRESS[1]}<br />
+        <a href={PHONE.href}>{PHONE.label}</a><br />
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a><br />
+        <a href={INSTAGRAM.href} target="_blank" rel="noopener noreferrer">{INSTAGRAM.handle}</a>
+      </p>
+    </section>
+  </>;
+}
