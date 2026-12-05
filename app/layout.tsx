@@ -9,6 +9,13 @@ const oxanium = localFont({
   display: "swap",
 });
 
+// Kept only for the big "elysium" wordmark on the home page.
+const alienRobot = localFont({
+  src: "./fonts/alien-robot.ttf",
+  variable: "--font-alien-robot",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   // The live address, so link previews (iMessage and others) always point at the real site.
   metadataBase: new URL("https://elysium-ny.net"),
@@ -24,7 +31,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${oxanium.variable} min-h-full antialiased`}
+      className={`${oxanium.variable} ${alienRobot.variable} min-h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

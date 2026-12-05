@@ -40,7 +40,6 @@ export function StudioInfo() {
 
     <section>
       <h3 className="info-heading">Visit</h3>
-      {/* The display font draws @, ( and digits oddly, so contact details use a plain sans-serif. */}
       <p className="info-contact">
         {ADDRESS[0]}<br />{ADDRESS[1]}<br />
         <a href={PHONE.href}>{PHONE.label}</a><br />
